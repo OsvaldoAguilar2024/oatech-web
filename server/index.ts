@@ -23,7 +23,7 @@ const WA = "https://wa.me/447766285137?text=Hola%20Osvaldo%2C%20vi%20la%20p%C3%A
 const DEMO = "https://demo.oatech.com.co";
 const FOTOS = "https://cdn.jsdelivr.net/gh/OsvaldoAguilar2024/oatech-web@f5ca1a4d3bb49be7d655d3f9d4d76de8e8b0abf7/fotos";
 const F = (n: string) => `${FOTOS}/${n}.avif`;
-const CDN = "https://cdn.jsdelivr.net/gh/OsvaldoAguilar2024/oatech-web@19dc8309f54d153a18aecbe86ea89e06d33f6ee1";
+const CDN = "https://cdn.jsdelivr.net/gh/OsvaldoAguilar2024/oatech-web@8b54fbe115bdb898c1d9975c176366385d52210f";
 const C = (n: string) => `${CDN}/fotos/${n}.webp`;
 const MARCA = "https://cdn.jsdelivr.net/gh/OsvaldoAguilar2024/oatech-web@ca849eb5d52099715d7675b0656bffdf3608275e/fotos/marca.png";
 /* Fotos de Unsplash (licencia Unsplash: uso libre, comercial, sin atribución obligatoria) */
@@ -569,7 +569,7 @@ const HOME_BODY = `
         <p class="intro rv d2">Cascada es nuestra plataforma de CPQ, Deal Desk y Revenue Management con IA. Valida cada oferta antes de que llegue a un comité, muestra cuánto del precio de lista llega de verdad a margen y la aprueba por línea de negocio en paralelo, conectada a SAP u Oracle.</p>
       </div>
     </div>
-    <a class="shot rv" href="/cascada" style="display:block"><img src="${C("cascada-tablero")}" alt="Tablero ejecutivo de Cascada con la cascada de precio y el margen por cliente" loading="lazy"><span class="corner mono">Cascada · demo con datos ficticios</span></a>
+    <a class="shot rv" href="/cascada" style="display:block"><img src="${C("cascada-tablero")}" alt="Tablero ejecutivo de Cascada con la cascada de precio y el margen por cliente" loading="lazy"><span class="corner mono">Cascada · demo con datos simulados</span></a>
     <div class="ch-foot rv">
       <a class="btn" href="/cascada">Conocer Cascada →</a>
       <a class="btn ghost" href="/cascada/demo" target="_blank" rel="noopener">Probar la demo ↗</a>
@@ -804,7 +804,7 @@ const FARMA_BODY = `${FCSS}
     </div>
     <div style="margin-top:90px">
       <p class="mani rv" style="font-size:clamp(34px,4.6vw,68px)">La metadata es el nuevo dato.<br><span class="o">Sin definiciones, la IA responde rápido, segura… y mal.</span></p>
-      <p class="intro rv d1" style="margin:24px 0 40px">La misma pregunta a una IA, sin y con metadata (ejemplo con datos ficticios):</p>
+      <p class="intro rv d1" style="margin:24px 0 40px">La misma pregunta a una IA, sin y con metadata (ejemplo con datos simulados):</p>
       <div class="cmp rv d2">
         <div class="r"><span class="mono">Visita médica</span><span class="bad">566</span><span class="good">256</span><span class="what">médicos visitados en el trimestre</span></div>
         <div class="r"><span class="mono">Finanzas</span><span class="bad">$6.515 M</span><span class="good">$5.915 M</span><span class="what">ventas del trimestre</span></div>
@@ -812,7 +812,7 @@ const FARMA_BODY = `${FCSS}
         <div class="r"><span class="mono">Cumplimiento</span><span class="bad">$300,7 M</span><span class="good">$277,8 M</span><span class="what">inversión en profesionales de la salud</span></div>
       </div>
       <div class="ch-foot rv"><a class="btn" href="${DEMO}" target="_blank" rel="noopener">Ver la demo interactiva ↗</a><a class="btn ghost" href="#contacto">Agendar diagnóstico</a></div>
-      <p class="note">La demo usa un laboratorio ficticio con datos 100% generados por algoritmo.</p>
+      <p class="note">La demo usa un laboratorio de ejemplo con datos 100 % simulados.</p>
     </div>
   </div>
 </section>
@@ -871,7 +871,7 @@ const FARMA_BODY = `${FCSS}
       <div class="stat rv d2"><div class="big">1 toque</div><p>para confirmar cada dosis; el cuidador recibe avisos y tiene un botón de emergencia.</p></div>
     </div>
     <div class="ch-foot rv"><a class="btn" href="${DEMO}" target="_blank" rel="noopener">Ver adherencia + IA en la demo ↗</a><a class="btn ghost" href="#contacto">Agendar diagnóstico</a></div>
-    <p class="note">Cifras de la demo, incluida DonVital: laboratorio ficticio con datos 100% generados por algoritmo. Con tus datos, los modelos se entrenan y se validan con tu propia historia.</p>
+    <p class="note">Cifras de la demo, incluida DonVital: laboratorio de ejemplo con datos 100 % simulados. Con tus datos, los modelos se entrenan y se validan con tu propia historia.</p>
   </div>
 </section>
 
@@ -1051,7 +1051,7 @@ const CASCADA_BODY = `${CCSS}
     </div>
     <div class="split">
       <div class="wfall rv" role="img" aria-label="Ejemplo de cascada de precio: de 100 de lista quedan 66 de ingreso de bolsillo y 27 de margen neto">
-        <div class="mono cap">Cascada de precio · ejemplo con datos ficticios</div>
+        <div class="mono cap">Cascada de precio · ejemplo con datos simulados</div>
         ${wfRows}
       </div>
       <div class="rv d1">
@@ -1059,7 +1059,7 @@ const CASCADA_BODY = `${CCSS}
         <p class="intro" style="margin-top:22px">El vendedor ve el efecto de cada descuento mientras arma la oferta. El gerente aprueba solo lo de su línea. Finanzas ve el Gross-to-Net completo, con el costo del plazo y de la logística, antes de firmar y no después de facturar.</p>
       </div>
     </div>
-    <div class="shot rv" style="margin-top:70px"><img src="${C("cascada-tablero")}" alt="Tablero ejecutivo de Cascada con la cascada de precio consolidada y el margen por cliente" loading="lazy"><span class="corner mono">Tablero ejecutivo · demo con datos ficticios</span></div>
+    <div class="shot rv" style="margin-top:70px"><img src="${C("cascada-tablero")}" alt="Tablero ejecutivo de Cascada con la cascada de precio consolidada y el margen por cliente" loading="lazy"><span class="corner mono">Tablero ejecutivo · demo con datos simulados</span></div>
   </div>
 </section>
 
@@ -1137,7 +1137,7 @@ const CASCADA_BODY = `${CCSS}
       <span class="chip">SSO corporativo (SAML / OIDC) y doble factor</span><span class="chip">Aislamiento por empresa en la base de datos</span><span class="chip">Cifrado AES-256 y TLS 1.3</span><span class="chip">Bitácora de auditoría inmutable</span><span class="chip">Permisos por rol</span><span class="chip">Ley 1581 de 2012</span>
     </div>
     <div class="band rv" style="margin-top:70px">
-      <div><h3>Pruébala tú mismo.</h3><p>La demo interactiva tiene 11 módulos y 8 roles: vendedor, gerentes de línea, Finanzas, cliente B2B, auditor y administrador. Todos los datos son ficticios.</p></div>
+      <div><h3>Pruébala tú mismo.</h3><p>La demo interactiva tiene 11 módulos y 8 roles: vendedor, gerentes de línea, Finanzas, cliente B2B, auditor y administrador. Todos los datos son simulados.</p></div>
       <a class="btn" href="/cascada/demo" target="_blank" rel="noopener">Abrir la demo ↗</a>
     </div>
   </div>
@@ -1173,7 +1173,7 @@ async function cascadaDemo(): Promise<string | null> {
     const r = await fetch(`${CDN}/cascada/demo.html`, { signal: AbortSignal.timeout(10000) });
     if (!r.ok) throw new Error("HTTP " + r.status);
     const src = await r.text();
-    const bar = `<div style="background:#3cc6ea;color:#04131a;font:600 13px/1.4 system-ui,sans-serif;padding:7px 14px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><span>Demo de Cascada by OA Tech · todos los datos son ficticios</span><a href="/cascada" style="color:#04131a">← Volver a Cascada</a></div>`;
+    const bar = `<div style="background:#3cc6ea;color:#04131a;font:600 13px/1.4 system-ui,sans-serif;padding:7px 14px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><span>Demo de Cascada by OA Tech · todos los datos son simulados</span><a href="/cascada" style="color:#04131a">← Volver a Cascada</a></div>`;
     demoCache = src.replace("<body>", "<body>" + bar);
     return demoCache;
   } catch (e) {

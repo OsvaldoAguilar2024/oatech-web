@@ -23,6 +23,8 @@ const WA = "https://wa.me/447766285137?text=Hola%20Osvaldo%2C%20vi%20la%20p%C3%A
 const DEMO = "https://demo.oatech.com.co";
 const FOTOS = "https://cdn.jsdelivr.net/gh/OsvaldoAguilar2024/oatech-web@f5ca1a4d3bb49be7d655d3f9d4d76de8e8b0abf7/fotos";
 const F = (n: string) => `${FOTOS}/${n}.avif`;
+const CDN = "https://cdn.jsdelivr.net/gh/OsvaldoAguilar2024/oatech-web@19dc8309f54d153a18aecbe86ea89e06d33f6ee1";
+const C = (n: string) => `${CDN}/fotos/${n}.webp`;
 const MARCA = "https://cdn.jsdelivr.net/gh/OsvaldoAguilar2024/oatech-web@ca849eb5d52099715d7675b0656bffdf3608275e/fotos/marca.png";
 /* Fotos de Unsplash (licencia Unsplash: uso libre, comercial, sin atribución obligatoria) */
 const U = (id: string, w = 1600) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
@@ -163,6 +165,10 @@ main{margin-left:var(--rail)}
 .card .arrow{position:absolute;right:26px;bottom:26px;color:var(--ac);transition:transform .25s}
 .card:hover .arrow{transform:translate(4px,-4px)}
 .ch-foot{display:flex;gap:12px;flex-wrap:wrap;margin-top:50px;align-items:center}
+.shot{position:relative;border:1px solid var(--line2);background:var(--bg3);overflow:hidden;aspect-ratio:16/10;box-shadow:0 40px 90px -40px rgba(60,198,234,.35)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+a.shot:hover img{transform:scale(1.02)}
+.shot .corner{position:absolute;left:0;bottom:0;background:rgba(7,9,12,.88);padding:9px 13px;color:var(--ink)}
 /* fondos de capítulo */
 .ch.hasbg{overflow:hidden}
 .ch.hasbg>.wrap{position:relative;z-index:1}
@@ -358,7 +364,7 @@ const SHARED_JS = `
 })();
 `;
 
-function shell(o: { title: string; desc: string; nav: string; body: string; extraJs?: string; path: string }) {
+function shell(o: { title: string; desc: string; nav: string; body: string; extraJs?: string; path: string; image?: string }) {
   return `<!doctype html>
 <html lang="es">
 <head>
@@ -369,7 +375,9 @@ function shell(o: { title: string; desc: string; nav: string; body: string; extr
 <meta property="og:title" content="${o.title}">
 <meta property="og:description" content="${o.desc}">
 <meta property="og:url" content="https://oatech.com.co${o.path}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="website">${o.image ? `
+<meta property="og:image" content="${o.image}">
+<meta name="twitter:card" content="summary_large_image">` : ""}
 <link rel="canonical" href="https://oatech.com.co${o.path}">
 <link rel="icon" type="image/png" href="${BRAND}/favicon.png">
 <link rel="apple-touch-icon" href="${BRAND}/apple-touch-icon.png">
@@ -446,6 +454,7 @@ function contactBlock(opts: string, heading: string, intro: string, num: string)
 const HOME_NAV = `
 <a href="#ia" data-sec="ia">IA sin humo</a>
 <a href="#servicios" data-sec="servicios">Qué hacemos</a>
+<a href="#cascada" data-sec="cascada">Cascada</a>
 <a href="#proceso" data-sec="proceso">Cómo trabajamos</a>
 <a href="/farma">Salud y farma</a>
 <a href="#sobre-mi" data-sec="sobre-mi">Sobre mí</a>
@@ -478,8 +487,8 @@ const HOME_BODY = `
 </section>
 
 <div class="strip" aria-hidden="true"><div class="t">
-  <span>IA sin humo<i>✦</i></span><span>Apps móviles<i>✦</i></span><span>Plataformas web<i>✦</i></span><span>Datos y tableros<i>✦</i></span><span>Inteligencia artificial<i>✦</i></span><span>Automatización<i>✦</i></span><span>Hecho en Colombia<i>✦</i></span>
-  <span>IA sin humo<i>✦</i></span><span>Apps móviles<i>✦</i></span><span>Plataformas web<i>✦</i></span><span>Datos y tableros<i>✦</i></span><span>Inteligencia artificial<i>✦</i></span><span>Automatización<i>✦</i></span><span>Hecho en Colombia<i>✦</i></span>
+  <span>IA sin humo<i>✦</i></span><span>Apps móviles<i>✦</i></span><span>Plataformas web<i>✦</i></span><span>Cascada · Revenue Management<i>✦</i></span><span>Datos y tableros<i>✦</i></span><span>Inteligencia artificial<i>✦</i></span><span>Automatización<i>✦</i></span><span>Hecho en Colombia<i>✦</i></span>
+  <span>IA sin humo<i>✦</i></span><span>Apps móviles<i>✦</i></span><span>Plataformas web<i>✦</i></span><span>Cascada · Revenue Management<i>✦</i></span><span>Datos y tableros<i>✦</i></span><span>Inteligencia artificial<i>✦</i></span><span>Automatización<i>✦</i></span><span>Hecho en Colombia<i>✦</i></span>
 </div></div>
 
 <section class="ch hasbg" id="ia" data-ch="01" data-name="IA sin humo">
@@ -550,11 +559,29 @@ const HOME_BODY = `
   </div>
 </section>
 
-<section class="ch hasbg" id="proceso" data-ch="03" data-name="Cómo trabajamos">
-  <div class="chbg top" aria-hidden="true"><img src="${U("photo-1677506048377-1099738d294d")}" alt="" loading="lazy"></div>
+<section class="ch" id="cascada" data-ch="03" data-name="Cascada">
   <div class="wrap">
     <div class="ch-head">
       <div class="ch-num rv">03</div>
+      <div>
+        <div class="ch-label mono rv">Producto · Cascada by OA Tech</div>
+        <h2 class="disp rv d1">Del precio de lista<br><span class="ac">al margen real.</span></h2>
+        <p class="intro rv d2">Cascada es nuestra plataforma de CPQ, Deal Desk y Revenue Management con IA. Valida cada oferta antes de que llegue a un comité, muestra cuánto del precio de lista llega de verdad a margen y la aprueba por línea de negocio en paralelo, conectada a SAP u Oracle.</p>
+      </div>
+    </div>
+    <a class="shot rv" href="/cascada" style="display:block"><img src="${C("cascada-tablero")}" alt="Tablero ejecutivo de Cascada con la cascada de precio y el margen por cliente" loading="lazy"><span class="corner mono">Cascada · demo con datos ficticios</span></a>
+    <div class="ch-foot rv">
+      <a class="btn" href="/cascada">Conocer Cascada →</a>
+      <a class="btn ghost" href="/cascada/demo" target="_blank" rel="noopener">Probar la demo ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="ch hasbg" id="proceso" data-ch="04" data-name="Cómo trabajamos">
+  <div class="chbg top" aria-hidden="true"><img src="${U("photo-1677506048377-1099738d294d")}" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num rv">04</div>
       <div><div class="ch-label mono rv">Cómo trabajamos</div></div>
     </div>
     <p class="mani rv">Primero el problema.<br><span class="o">Después la herramienta.</span></p>
@@ -567,11 +594,11 @@ const HOME_BODY = `
   </div>
 </section>
 
-<section class="ch hasbg" id="experiencia" data-ch="04" data-name="Experiencia">
+<section class="ch hasbg" id="experiencia" data-ch="05" data-name="Experiencia">
   <div class="chbg" aria-hidden="true"><img src="${U("photo-1526628953301-3e589a6a8b74")}" alt="" loading="lazy"></div>
   <div class="wrap">
     <div class="ch-head">
-      <div class="ch-num rv">04</div>
+      <div class="ch-num rv">05</div>
       <div>
         <div class="ch-label mono rv">Por qué OA Tech</div>
         <h2 class="disp rv d1">Treinta años<br>resolviendo problemas reales.</h2>
@@ -591,11 +618,11 @@ const HOME_BODY = `
   </div>
 </section>
 
-<section class="ch hasbg" id="farma" data-ch="05" data-name="Salud y farma">
+<section class="ch hasbg" id="farma" data-ch="06" data-name="Salud y farma">
   <div class="chbg" aria-hidden="true"><img src="${F("farma")}" alt="" loading="lazy"></div>
   <div class="wrap">
     <div class="ch-head">
-      <div class="ch-num rv">05</div>
+      <div class="ch-num rv">06</div>
       <div>
         <div class="ch-label mono rv">Especialidad · Salud y farma</div>
         <h2 class="disp rv d1">Donde más<br>experiencia tenemos.</h2>
@@ -615,7 +642,7 @@ const HOME_BODY = `
   </div>
 </section>
 
-<section class="ch" id="sobre-mi" data-ch="06" data-name="Sobre mí">
+<section class="ch" id="sobre-mi" data-ch="07" data-name="Sobre mí">
   <div class="wrap">
     <div class="about">
       <div>
@@ -640,16 +667,16 @@ const HOME_BODY = `
   </div>
 </section>
 ${contactBlock(
-  `<option>Diagnóstico de IA (¿me conviene?)</option><option>Una app móvil</option><option>Una plataforma web</option><option>Datos y tableros</option><option>Inteligencia artificial o automatización</option><option>Un MVP o prototipo</option><option>Datos e IA para salud y farma</option><option>Veeva y CRM</option><option>Reporte de transparencia</option><option>Otro</option>`,
+  `<option>Diagnóstico de IA (¿me conviene?)</option><option>Una app móvil</option><option>Una plataforma web</option><option>Datos y tableros</option><option>Inteligencia artificial o automatización</option><option>Un MVP o prototipo</option><option>Cascada: CPQ y Revenue Management</option><option>Datos e IA para salud y farma</option><option>Veeva y CRM</option><option>Reporte de transparencia</option><option>Otro</option>`,
   "Cuéntanos<br>tu idea.",
   "30 minutos para entender lo que necesitas y decirte con honestidad cómo lo haríamos, cuánto tomaría y si somos el equipo indicado. Te respondo personalmente.",
-  "07"
+  "08"
 )}
 <div class="bigword" aria-hidden="true">OA Tech</div>
 <footer>
   <div class="wrap">
     <div>© 2026 OA Tech · Estudio de productos digitales e IA · Hecho en Colombia · Algunas fotos: Unsplash</div>
-    <div><a href="#ia">IA sin humo</a> · <a href="#servicios">Qué hacemos</a> · <a href="/farma">Salud y farma</a> · <a href="https://decide.oatech.com.co">Diagnóstico de IA</a></div>
+    <div><a href="#ia">IA sin humo</a> · <a href="#servicios">Qué hacemos</a> · <a href="/cascada">Cascada</a> · <a href="/farma">Salud y farma</a> · <a href="https://decide.oatech.com.co">Diagnóstico de IA</a></div>
   </div>
 </footer>`;
 
@@ -942,6 +969,219 @@ const FARMA = shell({
   path: "/farma",
 });
 
+
+/* ───────────────────────── Producto: Cascada ───────────────────────── */
+const CASCADA_NAV = `
+<a href="/">← Inicio</a>
+<a href="#cascada" data-sec="cascada">La cascada</a>
+<a href="#modulos" data-sec="modulos">Qué hace</a>
+<a href="#industrias" data-sec="industrias">Industrias</a>
+<a href="#implementacion" data-sec="implementacion">Implementación</a>
+<a href="/cascada/demo" target="_blank" rel="noopener">Demo ↗</a>
+<a href="#contacto" class="cta">Agendar demostración</a>`;
+
+const CCSS = `<style>
+.chero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.chero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 520px at 78% 22%,rgba(60,198,234,.18),transparent 70%),radial-gradient(700px 420px at 0% 100%,rgba(31,95,214,.30),transparent 70%)}
+.chero .gridbg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 75%)}
+.chero .inner{position:relative;width:100%;max-width:1400px;margin:0 auto;padding:140px 36px 110px}
+.chero .kick{display:flex;gap:14px;align-items:center;color:var(--muted);margin-bottom:22px}
+.chero .kick img{width:30px;height:auto}
+.chero h1{font-size:clamp(52px,min(9.5vw,18vh),160px)}
+.chero h1 .l2{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.chero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:34px;flex-wrap:wrap}
+.chero .lead{max-width:620px;color:#c9d1d9;font-size:19px}
+.shot{position:relative;border:1px solid var(--line2);background:var(--bg3);overflow:hidden;aspect-ratio:16/10;box-shadow:0 40px 90px -40px rgba(60,198,234,.35)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.shot .corner{position:absolute;left:0;bottom:0;background:rgba(7,9,12,.88);padding:9px 13px;color:var(--ink)}
+.shots3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.wfall{display:grid;gap:9px;border:1px solid var(--line2);background:var(--bg2);padding:26px}
+.wfall .r{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 70px;gap:14px;align-items:center;font-size:15px;color:var(--muted)}
+.wfall .t{position:relative;height:16px;background:rgba(255,255,255,.04)}
+.wfall .t i{position:absolute;top:0;bottom:0;background:#f2c35d}
+.wfall .r b{text-align:right;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:14px;color:#f2c35d}
+.wfall .r.tot{color:var(--ink);font-weight:600}.wfall .r.tot .t i{background:var(--ink)}.wfall .r.tot b{color:var(--ink)}
+.wfall .r.net{color:var(--ac);font-weight:600}.wfall .r.net .t i{background:var(--ac);box-shadow:0 0 14px var(--ac)}.wfall .r.net b{color:var(--ac)}
+.wfall .cap{color:var(--ac);margin-bottom:8px}
+.split{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+.goals{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:56px}
+.goals>div{padding:26px 22px 0 0}.goals>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.goals .big{font-family:Archivo,sans-serif;font-stretch:68%;font-weight:800;font-size:52px;line-height:1;color:var(--ac)}
+.goals p{color:var(--muted);font-size:14px;margin-top:8px}
+.band{border:1px solid var(--ac);background:rgba(60,198,234,.06);padding:34px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band h3{font-family:Archivo,sans-serif;font-stretch:68%;font-weight:800;text-transform:uppercase;font-size:clamp(30px,3.4vw,46px);line-height:1}
+.band p{color:var(--muted);margin-top:8px;max-width:560px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+@media (max-width:1000px){.split{grid-template-columns:1fr;gap:40px}.shots3{grid-template-columns:1fr}.goals{grid-template-columns:1fr 1fr}.goals>div:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:760px){.chero .inner{padding:110px 20px 90px}.goals{grid-template-columns:1fr}.goals>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.goals>div{padding:20px 0}.wfall{padding:18px}.wfall .r{grid-template-columns:minmax(0,112px) minmax(0,1fr) 66px;gap:10px;font-size:13px}.wfall .r b{font-size:12.5px;white-space:nowrap}.chero .kick span{display:none}.band{padding:24px}}
+</style>`;
+
+const WF: [string, number, number, string][] = [
+  ["Precio de lista", 0, 100, "tot"], ["Descuento en factura", 85.2, 14.8, ""], ["Bonificación en especie", 76.3, 8.9, ""],
+  ["Rebates y campañas", 70.6, 5.7, ""], ["Costo financiero del plazo", 68, 2.6, ""], ["Logística especial", 66.5, 1.5, ""],
+  ["Ingreso de bolsillo", 0, 66, "tot"], ["Costo de ventas (COGS)", 27.1, 38.9, ""], ["Margen neto real", 0, 27, "net"],
+];
+const wfRows = WF.map(([l, from, w, k]) => `<div class="r ${k}"><span>${l}</span><span class="t"><i style="left:${from}%;width:${w}%"></i></span><b>${k ? "" : "−"}${String(w).replace(".", ",")} %</b></div>`).join("");
+
+const CASCADA_BODY = `${CCSS}
+<section class="chero" id="inicio" data-ch="00" data-name="Cascada">
+  <div class="gridbg" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="kick mono rv"><img src="${C("cascada-logo")}" alt="" width="30" height="36"><b class="ac" style="font-weight:500">Cascada by OA Tech</b><span>CPQ · Deal Desk · Revenue Management con IA</span></div>
+    <h1 class="disp rv d1">Del precio de lista<span class="l2">al margen real.</span></h1>
+    <div class="row">
+      <p class="lead rv d2">Cascada es la plataforma para empresas B2B que negocian con descuentos, bonificaciones y rebates. Valida cada oferta antes de que llegue a un comité, muestra la cascada completa del precio hasta el margen real y la aprueba por línea de negocio en paralelo, conectada a tu ERP.</p>
+      <div class="ctas rv d3" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="/cascada/demo" target="_blank" rel="noopener">Probar la demo ↗</a>
+        <a class="btn ghost" href="#contacto">Agendar una demostración</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="cascada" data-ch="01" data-name="La cascada">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num rv">01</div>
+      <div>
+        <div class="ch-label mono rv">El problema</div>
+        <h2 class="disp rv d1">De cada $100 de lista,<br><span class="ac">¿cuánto llega a margen?</span></h2>
+        <p class="intro rv d2">Descuento en factura, producto bonificado, rebates por volumen, días de plazo, fletes especiales. Cada eslabón es una decisión comercial razonable por sí sola, pero juntos se comen el margen. Y casi siempre se descubre al cierre del trimestre, cuando ya no hay nada que hacer.</p>
+      </div>
+    </div>
+    <div class="split">
+      <div class="wfall rv" role="img" aria-label="Ejemplo de cascada de precio: de 100 de lista quedan 66 de ingreso de bolsillo y 27 de margen neto">
+        <div class="mono cap">Cascada de precio · ejemplo con datos ficticios</div>
+        ${wfRows}
+      </div>
+      <div class="rv d1">
+        <p class="mani" style="font-size:clamp(30px,3.4vw,50px)">Cascada pone<br>cada eslabón<br><span class="o">a la vista.</span></p>
+        <p class="intro" style="margin-top:22px">El vendedor ve el efecto de cada descuento mientras arma la oferta. El gerente aprueba solo lo de su línea. Finanzas ve el Gross-to-Net completo, con el costo del plazo y de la logística, antes de firmar y no después de facturar.</p>
+      </div>
+    </div>
+    <div class="shot rv" style="margin-top:70px"><img src="${C("cascada-tablero")}" alt="Tablero ejecutivo de Cascada con la cascada de precio consolidada y el margen por cliente" loading="lazy"><span class="corner mono">Tablero ejecutivo · demo con datos ficticios</span></div>
+  </div>
+</section>
+
+<section class="ch" id="modulos" data-ch="02" data-name="Qué hace">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num rv">02</div>
+      <div>
+        <div class="ch-label mono rv">Qué hace</div>
+        <h2 class="disp rv d1">Agilidad para vender,<br>disciplina para ganar.</h2>
+        <p class="intro rv d2">Un solo lugar para cotizar, validar, aprobar y hacer seguimiento a los acuerdos comerciales, sin elegir entre cerrar rápido y cuidar el margen.</p>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card rv"><div class="k mono"><span>01</span><span>Pre-filtro</span></div><h3>Reglas antes que comités</h3><p>Cantidades mínimas, múltiplos de empaque, descuentos máximos, productos incompatibles y cupo de crédito se validan mientras se escribe. Lo que viola una regla dura no llega a aprobación, y el sistema sugiere la corrección.</p></div>
+      <div class="card rv d1"><div class="k mono"><span>02</span><span>Gross-to-Net</span></div><h3>La cascada completa</h3><p>Margen base y margen real: bonificaciones, rebates, costo financiero del plazo, logística y campañas, con fórmulas que Finanzas configura por canal y versiona.</p></div>
+      <div class="card rv d2"><div class="k mono"><span>03</span><span>Copiloto IA</span></div><h3>Acuerdos que se pagan en el tiempo</h3><p>Con el histórico del cliente estima la probabilidad de cumplir el volumen y el VPN del margen del acuerdo. Si el riesgo es alto, propone contraofertas, como pasar parte de la bonificación a un rebate condicionado.</p></div>
+      <div class="card rv"><div class="k mono"><span>04</span><span>Aprobaciones</span></div><h3>Cada división decide en paralelo</h3><p>Una oferta con productos de tres líneas de negocio se divide sola: cada gerente aprueba lo suyo, con tiempos de respuesta y escalamiento. Se puede emitir parcial o consolidada.</p></div>
+      <div class="card rv d1"><div class="k mono"><span>05</span><span>Contratos</span></div><h3>Rebates y clawback</h3><p>Seguimiento del consumo de los acuerdos marco, conciliación de rebates contra la facturación real y cláusulas de recuperación si el volumen pactado no se cumple.</p></div>
+      <div class="card rv d2"><div class="k mono"><span>06</span><span>Integración</span></div><h3>Convive con tu ERP y tu CRM</h3><p>Conectores para SAP y Oracle sin pedidos duplicados, y extensión para cotizar sin salir de Salesforce, Dynamics 365 o HubSpot. Portal de autoservicio para clientes B2B.</p></div>
+    </div>
+    <div class="shots3">
+      <div class="shot rv"><img src="${C("cascada-workspace")}" alt="Workspace comercial de Cascada con la oferta y su resumen de margen" loading="lazy"><span class="corner mono">Workspace comercial</span></div>
+      <div class="shot rv d1"><img src="${C("cascada-copiloto")}" alt="Copiloto IA de Cascada con el score de confianza y el margen mes a mes" loading="lazy"><span class="corner mono">Copiloto IA</span></div>
+      <div class="shot rv d2"><img src="${C("cascada-aprob")}" alt="Aprobaciones por línea de negocio en paralelo en Cascada" loading="lazy"><span class="corner mono">Aprobación por línea de negocio</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="industrias" data-ch="03" data-name="Industrias">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num rv">03</div>
+      <div>
+        <div class="ch-label mono rv">Industrias</div>
+        <h2 class="disp rv d1">Nació en farma.<br>Sirve donde se negocia.</h2>
+        <p class="intro rv d2">Cascada nace de la complejidad comercial de la industria farmacéutica: canal institucional, muestras y bonificaciones, rebates por volumen y auditorías estrictas. Su lógica es configurable, así que se adapta a cualquier empresa B2B con descuentos y acuerdos por volumen.</p>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card rv"><div class="k mono"><span>Origen</span></div><h3>Farma y ciencias de la vida</h3><p>Canal hospitalario, institucional y retail; bonificaciones en producto; rebates retrospectivos; trazabilidad para auditorías.</p></div>
+      <div class="card rv d1"><div class="k mono"><span>FMCG</span></div><h3>Consumo masivo</h3><p>Trade spend, promociones cruzadas, acuerdos por canal mayorista y bonificaciones por exhibición.</p></div>
+      <div class="card rv d2"><div class="k mono"><span>Industria</span></div><h3>Manufactura y empaque</h3><p>Contratos marco con escalas de precio por volumen y ajustes por costo de materia prima.</p></div>
+      <div class="card rv"><div class="k mono"><span>Canal</span></div><h3>Distribución mayorista</h3><p>Miles de referencias con márgenes estrechos, fletes por zona y recargos por empaque.</p></div>
+      <div class="card rv d1"><div class="k mono"><span>Salud</span></div><h3>Dispositivos médicos</h3><p>Consumibles, comodato de equipos y servicio posventa en un mismo acuerdo plurianual.</p></div>
+      <div class="card rv d2"><div class="k mono"><span>B2B</span></div><h3>Tecnología y servicios</h3><p>Licencias recurrentes, horas profesionales y compromisos mínimos de consumo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="implementacion" data-ch="04" data-name="Implementación">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num rv">04</div>
+      <div>
+        <div class="ch-label mono rv">Implementación</div>
+        <h2 class="disp rv d1">En semanas,<br>no en años.</h2>
+        <p class="intro rv d2">Arquitectura en la nube, modular y por etapas. Arrancamos con tu catálogo y tus reglas, y sumamos el Gross-to-Net, la integración con el ERP y la IA a medida que tu equipo la adopta.</p>
+      </div>
+    </div>
+    <div class="steps4 rv">
+      <div><span class="disp">01</span><b>Catálogo y margen base</b><p>Empresas, líneas de negocio, productos, listas de precio por canal y workspace comercial.</p><span class="mono t">Semanas 1 a 3</span></div>
+      <div><span class="disp">02</span><b>Reglas y aprobaciones</b><p>Pre-filtro automático, aprobación en paralelo por línea de negocio y bitácora de auditoría.</p><span class="mono t">Semanas 4 a 6</span></div>
+      <div><span class="disp">03</span><b>Gross-to-Net y ERP</b><p>Fórmulas de la cascada, campañas, propuesta en PDF y primer conector con el ERP.</p><span class="mono t">Semanas 7 a 9</span></div>
+      <div><span class="disp">04</span><b>IA y contratos</b><p>Copiloto de acuerdos plurimensuales, contraofertas, conciliación de rebates y tablero de fugas.</p><span class="mono t">Semanas 10 a 12</span></div>
+    </div>
+    <div class="goals">
+      <div class="rv"><div class="big">Horas</div><p>de ciclo de aprobación, en lugar de días de correos.</p></div>
+      <div class="rv d1"><div class="big">&gt;65 %</div><p>de las ofertas validadas sin pasar por comité.</p></div>
+      <div class="rv d2"><div class="big">+1,5 a 3 pts</div><p>de margen Gross-to-Net en los primeros 12 meses.</p></div>
+      <div class="rv d3"><div class="big">0</div><p>pedidos duplicados o perdidos entre Cascada y el ERP.</p></div>
+    </div>
+    <p class="note">Objetivos de implementación: los medimos con tus datos desde el primer mes, frente a la línea base de tu operación.</p>
+    <div class="chips rv">
+      <span class="chip">SSO corporativo (SAML / OIDC) y doble factor</span><span class="chip">Aislamiento por empresa en la base de datos</span><span class="chip">Cifrado AES-256 y TLS 1.3</span><span class="chip">Bitácora de auditoría inmutable</span><span class="chip">Permisos por rol</span><span class="chip">Ley 1581 de 2012</span>
+    </div>
+    <div class="band rv" style="margin-top:70px">
+      <div><h3>Pruébala tú mismo.</h3><p>La demo interactiva tiene 11 módulos y 8 roles: vendedor, gerentes de línea, Finanzas, cliente B2B, auditor y administrador. Todos los datos son ficticios.</p></div>
+      <a class="btn" href="/cascada/demo" target="_blank" rel="noopener">Abrir la demo ↗</a>
+    </div>
+  </div>
+</section>
+${contactBlock(
+  `<option>Demostración de Cascada</option><option>Implementar Cascada en mi empresa</option><option>Integración de Cascada con SAP u Oracle</option><option>Otro</option>`,
+  "Agenda una<br>demostración.",
+  "45 minutos con tus casos reales: cómo se vería tu cascada de precio, qué reglas validaríamos y cómo sería la implementación en tu empresa.",
+  "05"
+)}
+<div class="bigword" aria-hidden="true">Cascada</div>
+<footer>
+  <div class="wrap">
+    <div>© 2026 OA Tech · Cascada by OA Tech · <a href="/">Inicio</a> · <a href="/cascada/demo">Demo</a></div>
+    <div>Salesforce, Dynamics 365, HubSpot, SAP y Oracle son marcas de sus respectivos dueños. OA Tech no está afiliada a ellos.</div>
+  </div>
+</footer>`;
+
+const CASCADA = shell({
+  title: "Cascada by OA Tech · CPQ, Deal Desk y Revenue Management con IA",
+  desc: "Cascada valida cada oferta antes del comité, muestra la cascada completa del precio de lista al margen real (Gross-to-Net) y aprueba por línea de negocio en paralelo, conectada a SAP y Oracle. Pruébala con la demo interactiva.",
+  nav: CASCADA_NAV,
+  body: CASCADA_BODY,
+  path: "/cascada",
+  image: `${CDN}/fotos/cascada-og.jpg`,
+});
+
+/* Demo interactiva de Cascada: se sirve desde el repositorio (jsDelivr, fijado a commit) con una franja de regreso. */
+let demoCache: string | null = null;
+async function cascadaDemo(): Promise<string | null> {
+  if (demoCache) return demoCache;
+  try {
+    const r = await fetch(`${CDN}/cascada/demo.html`, { signal: AbortSignal.timeout(10000) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const src = await r.text();
+    const bar = `<div style="background:#3cc6ea;color:#04131a;font:600 13px/1.4 system-ui,sans-serif;padding:7px 14px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><span>Demo de Cascada by OA Tech · todos los datos son ficticios</span><a href="/cascada" style="color:#04131a">← Volver a Cascada</a></div>`;
+    demoCache = src.replace("<body>", "<body>" + bar);
+    return demoCache;
+  } catch (e) {
+    console.error("No se pudo cargar la demo de Cascada:", e);
+    return null;
+  }
+}
+
 /* ───────────────────────── Servidor ───────────────────────── */
 const NOTIFY_TO = Bun.env.NOTIFY_EMAIL || "osvaldo.aguilar@oatech.com.co";
 const escHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
@@ -1058,9 +1298,15 @@ Bun.serve({
 
     if (url.pathname === "/farma" || url.pathname === "/farma/" || url.pathname === "/salud") return html(FARMA);
 
+    if (url.pathname === "/cascada" || url.pathname === "/cascada/") return html(CASCADA);
+    if (url.pathname === "/cascada/demo" || url.pathname === "/cascada/demo/") {
+      const d = await cascadaDemo();
+      if (d) return new Response(d, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+      return new Response(`<!doctype html><meta charset="utf-8"><title>Demo de Cascada</title><body style="font-family:system-ui;background:#07090c;color:#eef2f5;padding:40px">La demo no está disponible en este momento. <a style="color:#3cc6ea" href="/cascada">Volver a Cascada</a></body>`, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
+    }
+
     return html(HOME);
   },
 });
 
 console.log("Escuchando: oatech-web", Bun.env.PORT || 3000);
-

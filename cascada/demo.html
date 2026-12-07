@@ -258,7 +258,7 @@ function sha256(str){const s0=unescape(encodeURIComponent(str));const rr=(v,a)=>
  for(let i=0;i<8;i++)for(let j=3;j+1;j--){const b=(hash[i]>>(j*8))&255;res+=(b<16?'0':'')+b.toString(16)}
  return res}
 
-/* ---------- Datos ficticios por industria ---------- */
+/* ---------- Datos simulados por industria ---------- */
 const CH={hosp:{n:'Hospitalario / Institucional',f:.95},may:{n:'Mayorista',f:.88},cad:{n:'Cadenas / Retail',f:.92},dist:{n:'Distribuidor autorizado',f:.90},dir:{n:'Venta directa',f:1}};
 const IND={
 farma:{label:'Farmacéutica',tenant:'Laboratorios Andinos S.A.S.',group:'Grupo Laboratorios Andinos',companies:[['A','Laboratorios Andinos S.A.S.','900.481.226-3','Bogotá D.C.'],['B','Andinos Distribución S.A.S.','901.226.418-7','Medellín']],coMap:{hosp:'A',dir:'A',may:'B',dist:'B',cad:'B'},tid:'TEN-LAB-ANDINOS',rep:'Laura Méndez',bonus:'Bonificación en especie',cold:'Cadena de frío',
@@ -501,7 +501,7 @@ function renderTop(){const u=user();$('#tenant').textContent=D.I.group;if(S.comp
  const order=['vendedor',...D.bus.map(b=>'g-'+b.id),'finanzas','cliente','auditor','admin'];
  $('#sel-role').innerHTML=order.map(k=>{const x=D.users[k];return`<option value="${k}" ${k===S.role?'selected':''}>${esc(x.name)} — ${esc(x.title)}</option>`}).join('')}
 function renderNav(){const u=user(),v=curView();
- $('#nav').innerHTML=VIEWS.map(x=>`<a href="#${x.id}" class="${x.id===v?'on':''} ${allowed(x,u)?'':'lk'}">${allowed(x,u)?`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${x.ic}"/></svg>`:lockSvg}${x.l}</a>`).join('')+`<div class="foot">Prototipo funcional · datos ficticios de demostración<br>Cascada by OATech</div>`}
+ $('#nav').innerHTML=VIEWS.map(x=>`<a href="#${x.id}" class="${x.id===v?'on':''} ${allowed(x,u)?'':'lk'}">${allowed(x,u)?`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${x.ic}"/></svg>`:lockSvg}${x.l}</a>`).join('')+`<div class="foot">Prototipo funcional · datos simulados de demostración<br>Cascada by OATech</div>`}
 function render(){ROs.forEach(r=>r.disconnect());ROs=[];renderTop();renderNav();const v=curView(),V=VIEWS.find(x=>x.id===v),u=user(),m=$('#main');
  if(!allowed(V,u)){m.innerHTML=`<div class="card lock"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h2>${V.l}: sin acceso para este rol</h2><p class="mute">${esc(u.name)} (${RL[u.type]}) no tiene permiso sobre este módulo. El control de acceso por roles (RBAC) aplica el principio de mínimo privilegio.</p><a class="btn" href="#${defView(u)}">Ir a mi módulo</a></div>`;return}
  m.innerHTML=VR[v]();if(POST[v])POST[v]();slaTick()}
@@ -523,7 +523,7 @@ function vInicio(){const d=S.dash,u=user(),fp=fPast(),any=d.ch||d.bu||d.cust,mon
  const byC=Object.values(fp.reduce((a,p)=>{(a[p.cust]=a[p.cust]||{c:p.cust,l:0,m:0,n:0});a[p.cust].l+=p.list;a[p.cust].m+=p.list*pg(p)/100;a[p.cust].n++;return a},{})).map(x=>({...x,g:x.m/x.l*100})).sort((a,b)=>a.g-b.g);
  const byB=D.bus.map(b=>{const ps=fp.filter(p=>p.bu===b.id),l=ps.reduce((a,p)=>a+p.list,0);return ps.length?{b,l,g:ps.reduce((a,p)=>a+p.list*pg(p),0)/l}:null}).filter(Boolean);
  const liveF=live.filter(o=>!mgr||o.tasks.some(t=>t.bu===u.bu));const rows=[...liveF.map(o=>({id:o.id,cu:o.cust,c:D.C[o.cust].name,ch:D.C[o.cust].ch,list:o.snap.list,g:o.snap.gtnList,auto:o.tasks.every(t=>t.auto),st:o.status,live:1})),...fp.slice(0,10).map(p=>({id:p.id,cu:p.cust,c:D.C[p.cust].name,ch:p.ch,list:p.list,g:pg(p),auto:p.auto,st:p.status}))];
- return`<div class="vh"><div><h1>${ops?`Operación comercial: ${pc(autoN/tot*100,0)} de las ofertas pasan sin comité`:`${mgr?'En '+esc(buName(u.bu))+', de':'De'} cada $ 100 en precio de lista, ${nf(g*100)} llegan a margen neto`}</h1><p class="sub">Tablero ejecutivo · ${esc(ctx||D.I.tenant)} · último trimestre · datos ficticios de demostración</p></div></div>
+ return`<div class="vh"><div><h1>${ops?`Operación comercial: ${pc(autoN/tot*100,0)} de las ofertas pasan sin comité`:`${mgr?'En '+esc(buName(u.bu))+', de':'De'} cada $ 100 en precio de lista, ${nf(g*100)} llegan a margen neto`}</h1><p class="sub">Tablero ejecutivo · ${esc(ctx||D.I.tenant)} · último trimestre · datos simulados de demostración</p></div></div>
  <div class="flow">${[['cotizar','Captura omnicanal','Workspace comercial, CRM y portal B2B'],['cotizar','Pre-filtro automático','Reglas por BU y grupo de producto'],['copiloto','Motor GTN e IA','Margen real y proyección temporal'],['aprobaciones','Aprobación y ERP','Flujo por BU y envío a SAP / Oracle']].map(s=>`<a class="fs" href="#${s[0]}"><b>${s[1]}</b><small>${s[2]}</small></a>`).join('')}</div>
  ${bar}
  <div class="kpis">${ops?kpi('Ofertas en el periodo',nf(tot),`${liveF.length} creadas en esta sesión`):kpi('Margen Gross-to-Net sobre lista',pc(g*100),'Objetivo de la compañía: +150 a 300 pb')}${kpi('Ciclo de aprobación promedio',nf(cyc,1)+' h','Antes: 4,5 días por correo')}${kpi('Ofertas validadas sin comité',pc(autoN/tot*100,0),`${autoN} de ${tot} · meta > 65 %`)}${kpi('Sincronización limpia con ERP',pc(ok/(ok+bad)*100,2),`${nf(ok)} órdenes sin duplicados`)}</div>

@@ -1018,8 +1018,8 @@ const CCSS = `<style>
 
 const WF: [string, number, number, string][] = [
   ["Precio de lista", 0, 100, "tot"], ["Descuento en factura", 85.2, 14.8, ""], ["Bonificación en especie", 76.3, 8.9, ""],
-  ["Rebates y campañas", 70.6, 5.7, ""], ["Costo financiero del plazo", 68, 2.6, ""], ["Logística especial", 66.5, 1.5, ""],
-  ["Ingreso de bolsillo", 0, 66, "tot"], ["Costo de ventas (COGS)", 27.1, 38.9, ""], ["Margen neto real", 0, 27, "net"],
+  ["Descuento de entrada", 75.9, 0.4, ""], ["Rebates y campañas", 70.2, 5.7, ""], ["Costo financiero del plazo", 67.6, 2.6, ""], ["Logística especial", 66.1, 1.5, ""],
+  ["Ingreso de bolsillo", 0, 66, "tot"], ["Costo de ventas (COGS)", 27.2, 38.9, ""], ["Margen neto real", 0, 27, "net"],
 ];
 const wfRows = WF.map(([l, from, w, k]) => `<div class="r ${k}"><span>${l}</span><span class="t"><i style="left:${from}%;width:${w}%"></i></span><b>${k ? "" : "−"}${String(w).replace(".", ",")} %</b></div>`).join("");
 

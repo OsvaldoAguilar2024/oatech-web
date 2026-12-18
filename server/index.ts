@@ -1182,6 +1182,24 @@ async function cascadaDemo(): Promise<string | null> {
   }
 }
 
+/* Prototipo de DVQ-Cumple: se sirve desde el repositorio (jsDelivr, fijado a commit) con una franja de regreso. */
+const DVQ_CDN = "https://cdn.jsdelivr.net/gh/OsvaldoAguilar2024/oatech-web@fb3c145e05b6a652c5768583eda87e1a847b2826";
+let dvqCache: string | null = null;
+async function dvqDemo(): Promise<string | null> {
+  if (dvqCache) return dvqCache;
+  try {
+    const r = await fetch(`${DVQ_CDN}/dvq-cumple/demo.html`, { signal: AbortSignal.timeout(10000) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const src = await r.text();
+    const bar = `<div style="background:#0D2235;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:7px 14px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><span>Prototipo de DVQ-Cumple · todos los datos son simulados</span><a href="/" style="color:#10B981">← OA Tech</a></div>`;
+    dvqCache = src.replace("<body>", "<body>" + bar);
+    return dvqCache;
+  } catch (e) {
+    console.error("No se pudo cargar el prototipo de DVQ-Cumple:", e);
+    return null;
+  }
+}
+
 /* ───────────────────────── Servidor ───────────────────────── */
 const NOTIFY_TO = Bun.env.NOTIFY_EMAIL || "osvaldo.aguilar@oatech.com.co";
 const escHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
@@ -1303,6 +1321,12 @@ Bun.serve({
       const d = await cascadaDemo();
       if (d) return new Response(d, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
       return new Response(`<!doctype html><meta charset="utf-8"><title>Demo de Cascada</title><body style="font-family:system-ui;background:#07090c;color:#eef2f5;padding:40px">La demo no está disponible en este momento. <a style="color:#3cc6ea" href="/cascada">Volver a Cascada</a></body>`, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
+    }
+
+    if (url.pathname === "/dvq-cumple" || url.pathname === "/dvq-cumple/") {
+      const d = await dvqDemo();
+      if (d) return new Response(d, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+      return new Response(`<!doctype html><meta charset="utf-8"><title>DVQ-Cumple</title><body style="font-family:system-ui;background:#0D2235;color:#fff;padding:40px">El prototipo no está disponible en este momento. <a style="color:#10B981" href="/">Volver a OA Tech</a></body>`, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
     }
 
     return html(HOME);

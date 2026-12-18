@@ -6,7 +6,7 @@ Sitio de OA Tech (oatech.com.co) y sus subpáginas. Todo corre como **Railway Fu
 
 | Servicio Railway | Archivo en este repo | Qué hace |
 |---|---|---|
-| `oatech-web` | `server/index.ts` | Página principal (oatech.com.co) y `/farma`. Guarda contactos y diagnósticos en Postgres y avisa por correo con Resend. |
+| `oatech-web` | `server/index.ts` | Página principal (oatech.com.co), `/farma`, `/cascada` y `/dvq-cumple` (prototipo de DVQ-Cumple, servido desde `dvq-cumple/demo.html` vía jsDelivr fijado a commit). Guarda contactos y diagnósticos en Postgres y avisa por correo con Resend. |
 | `oatech-decide` | `functions/oatech-decide/index.tsx` | decide.oatech.com.co: diagnóstico de IA con calculadora. |
 | `oatech-bubble` | `functions/oatech-bubble/index.tsx` | bubble.oatech.com.co: migraciones fuera de Bubble (en inglés). |
 | `landing` | `functions/landing/index.tsx` | Landing "IA para Contadores" con lista de espera en Postgres. |

@@ -179,7 +179,7 @@ const version = (req, hoy) => [...req.versiones].filter(v => v.desde <= hoy).sor
 /* ---------- estado ---------- */
 let S;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-function load() { try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.v === 3) { S = x; restoreVersions(); return true; } } catch (e) {} return false; }
+function load() { try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.v === 4) { S = x; restoreVersions(); return true; } } catch (e) {} return false; }
 function restoreVersions() { (S.versionesExtra || []).forEach(v => { if (!REQ[v.req].versiones.some(x => x.desde === v.desde && x.norma === v.norma)) REQ[v.req].versiones.push(v); }); }
 const P = id => S.personas[id];
 const E = id => S.est.find(e => e.id === id);
@@ -322,7 +322,7 @@ function notif(para, texto, canal = "WhatsApp") { S.notifs.unshift({ id: uid("n"
 const BARRIOS = { "Centro": [300, 190], "Fonquetá": [140, 110], "La Balsa": [470, 120], "Bojacá": [420, 250], "Samaria": [220, 250], "Mercedes de Calahorra": [520, 300], "Fagua": [130, 300], "Tíquiza": [90, 200], "Yerbabuena": [500, 70], "Cerca de Piedra": [250, 80] };
 function semilla() {
   const R = rng(20261218), pick = a => a[Math.floor(R() * a.length)], between = (a, b) => a + Math.floor(R() * (b - a + 1));
-  S = { v: 3, hoy: HOY0, rol: "portada", personas: {}, est: [], vinc: [], docs: [], ob: [], visitas: [], reqs: [], medidas: [], quejas: [], notifs: [], bit: [], ejec: [], autodecl: {}, alertas: {}, consultas: [], propuestas: [], versionesExtra: [], demo: { paso: 0, hechos: {} } };
+  S = { v: 4, hoy: HOY0, rol: "portada", personas: {}, est: [], vinc: [], docs: [], ob: [], visitas: [], reqs: [], medidas: [], quejas: [], notifs: [], bit: [], ejec: [], autodecl: {}, alertas: {}, consultas: [], propuestas: [], versionesExtra: [], demo: { paso: 0, hechos: {} } };
   const per = (id, nombre, doc, cel) => (S.personas[id] = { id, nombre, doc, cel });
   per("p_luis", "Luis Ramírez", "CC 79.845.112", "310 555 0142"); per("p_ana", "Ana Martínez", "CC 1.072.334.908", "311 555 0177");
   per("p_marta", "Marta Gómez", "CC 52.778.410", "312 555 0191"); per("p_pedro", "Pedro Salazar", "CC 1.075.220.115", "313 555 0103");
@@ -391,6 +391,7 @@ function semilla() {
   S.visitas.push({ id: uid("vi"), est: "g6", entidad: "salud", fecha: addDays(HOY0, 3), estado: "programada", concepto: null, puntaje: null, funcionario: "Paula Rincón", hallazgos: [], motivo: "Seguimiento a requerimientos" });
   S.quejas.push({ id: uid("q"), est: S.est.find(e => e.nombre === "Bar La Esquina").id, entidad: "gobierno", tema: "Ruido después de la medianoche", texto: "Los fines de semana el volumen sigue alto pasada la 1 a. m.", fecha: addDays(HOY0, -4), estado: "recibida", canal: "QR del local" });
   S.quejas.push({ id: uid("q"), est: S.est.find(e => e.nombre === "Restaurante Sazón de la Abuela").id, entidad: "salud", tema: "Higiene en la cocina", texto: "Vi la puerta de la cocina abierta con canecas sin tapa.", fecha: addDays(HOY0, -2), estado: "recibida", canal: "QR del local" });
+  S.consultas = [["Hernán Castro", "gobierno", "consulta_entidad", "Bares con horario sin declarar", 1, -9], ["Andrea Rojas", "comerciante", "normativa", "¿Qué necesito para abrir una tienda de barrio?", 1, -6], ["Paula Rincón", "salud", "lectura_documento", "acta_visita_escaneada.pdf", 0, -4], ["Wilson Forero", "comerciante", "sin_sustento", "¿Cuánto cobra un contador en Chía?", -1, -2]].map(([u, rol, tipo, q, calif, d]) => ({ id: uid("c"), usuario: u, rol: "_hist", tipo, q, html: "", fuentes: tipo === "normativa" ? ["Ley 1801/2016 art. 87"] : [], fecha: addDays(HOY0, d), calif: calif || undefined, modelo: MODELO_IA }));
   S.fuentes = [{ nombre: "Diario Oficial", url: "imprenta.gov.co", ult: "2026-12-17" }, { nombre: "MinSalud · normativa", url: "minsalud.gov.co", ult: "2026-12-17" }, { nombre: "Gaceta municipal de Chía", url: "chia-cundinamarca.gov.co", ult: "2026-12-16" }, { nombre: "Gestor normativo de Función Pública", url: "funcionpublica.gov.co", ult: "2026-12-17" }];
   recalcular();
   notif("p_luis", "👋 Bienvenido a DVQ-Cumple. Tus locales Café La Sabana y Barbería Estilo Chía ya tienen sus obligaciones calculadas.");
@@ -419,10 +420,9 @@ const MOD = {
   validar: { t: "Por validar", i: "check", roles: ["salud", "gobierno"] },
   visitas: { t: "Visitas", i: "cal", roles: ["salud", "gobierno"] },
   quejas: { t: "Quejas", i: "alert", roles: ["salud", "gobierno"] },
-  asistente: { t: "Asistente IA", i: "spark", roles: ["comerciante", "persona", "salud", "gobierno"] },
+  ia: { t: "Inteligencia artificial", i: "spark", roles: ["comerciante", "persona", "salud", "gobierno", "admin"] },
   avisos: { t: "Avisos", i: "bell", roles: ["comerciante", "persona", "salud", "gobierno"] },
   catalogo: { t: "Catálogo normativo", i: "book", roles: ["admin"] },
-  vigilancia: { t: "Vigilancia normativa", i: "radar", roles: ["admin"] },
   motor: { t: "Motor de reglas", i: "cpu", roles: ["admin"] },
   bitacora: { t: "Bitácora", i: "chain", roles: ["admin", "salud", "gobierno"] },
   qr: { t: "Consulta pública", i: "qr", roles: ["ciudadano", "admin"] },
@@ -441,8 +441,9 @@ function render() {
   const app = $("#app");
   if (S.rol === "portada" || route[0] === "portada") { app.innerHTML = vPortada(); afterRender(); return; }
   if (!route.length) route = [S.rol === "ciudadano" ? "qr" : "inicio"];
+  if (route[0] === "asistente") route = ["ia", "asistente"]; if (route[0] === "vigilancia") route = ["ia", "vigilancia"];
   const R = ROLES[S.rol];
-  const mods = Object.entries(MOD).filter(([k, m]) => m.roles.includes(S.rol) || ["asistente", "bitacora", "catalogo"].includes(k));
+  const mods = Object.entries(MOD).filter(([k, m]) => m.roles.includes(S.rol) || ["ia", "bitacora", "catalogo"].includes(k));
   const nav = mods.map(([k, m]) => { const ok = m.roles.includes(S.rol); const unread = k === "avisos" ? misNotifs().filter(n => !n.leida).length : k === "validar" && R.entidad ? porValidar(R.entidad).length : 0; return `<a href="#/${k}" class="${route[0] === k ? "on" : ""} ${ok ? "" : "lock"}" title="${ok ? "" : "Su rol no tiene acceso"}">${ic(ok ? m.i : "lock")}<span>${m.t}</span>${unread ? `<span class="pill s-falta" style="margin-left:auto">${unread}</span>` : ""}</a>`; }).join("");
   const m = MOD[route[0]];
   let body;
@@ -483,6 +484,8 @@ function vPortada() {
   <img class="logo" src="${FULL}" alt="Logo DVQ-Cumple"></section>
   <h2 style="margin-top:1.5rem">Entrar como</h2>
   <div class="grid g3">${card("comerciante", "Luis Ramírez · microempresario", "Dueño de Café La Sabana y Barbería Estilo Chía")}${card("persona", "Ana Martínez · empleada", "Trabaja en la mañana en un café y en la tarde en un asadero")}${card("salud", "Paula Rincón · Secretaría de Salud", "Vigila los requisitos sanitarios de Chía")}${card("gobierno", "Hernán Castro · Secretaría de Gobierno", "Controla matrícula, uso del suelo, horario y música")}${card("admin", "Equipo DVQ-Cumple", "Catálogo normativo, vigilancia de normas y bitácora")}${card("ciudadano", "Ciudadano", "Escanea el QR del local y consulta si está al día")}</div>
+  <h2 style="margin-top:1.5rem">Módulo de inteligencia artificial</h2>
+  <div class="grid g4">${[["Preguntas sobre normativa", "«¿Qué necesito para abrir una panadería en Chía?» Responde citando la norma."], ["Lectura de documentos", "Lee fotos y PDF, extrae fechas y horas y avisa cuando no está segura."], ["Consultas de la entidad", "«Restaurantes con certificados vencidos», limitado a su competencia."], ["Vigilancia normativa", "Detecta normas nuevas y propone cambios que una persona aprueba."]].map(([a, b]) => `<div class="card" style="border-color:var(--green)"><div class="row"><span class="pill s-al_dia">IA</span><span class="b">${a}</span></div><div class="small mute">${b}</div></div>`).join("")}</div>
   <div class="grid g4" style="margin-top:1.25rem">${[["Motor de reglas", "Qué aplica a cada local y persona, y por qué"], ["Vencimientos", "Seis tipos de vigencia y alertas a 30, 15 y 5 días"], ["Una persona, varios locales", "El certificado se carga una vez y sirve en todos"], ["IA con fuentes", "Responde citando la norma y nunca cambia el catálogo sola"]].map(([a, b]) => `<div class="card"><div class="b">${a}</div><div class="small mute">${b}</div></div>`).join("")}</div>
   </main>${S.demo.abierta ? guia() : ""}`;
 }
@@ -500,6 +503,7 @@ function vInicioComerciante() {
   const ls = misLocales("p_luis"); const os = ls.flatMap(e => obsDe(e.id)); const prox = os.filter(o => ["vencido", "por_vencer", "falta"].includes(o.estado)).sort((a, b) => GRAV[b.estado] - GRAV[a.estado] || (a.vence || "9").localeCompare(b.vence || "9")).slice(0, 6);
   return `<h1>Hola, Luis</h1><p class="mute">Así están tus locales hoy, ${fd(S.hoy)}.</p>
   <div class="grid g2">${ls.map(e => estCard(e, "#/local/" + e.id)).join("")}</div>
+  ${iaCard(["¿Qué necesito para abrir una panadería en Chía?", "¿Cuándo vence el concepto de Bomberos?"])}
   <h2 style="margin-top:1.25rem">Lo más urgente</h2><div class="card">${tablaObs(prox, true)}</div>`;
 }
 function tablaObs(os, conLocal) {
@@ -557,6 +561,7 @@ function vInicioPersona() {
   const porReq = {}; os.forEach(o => (porReq[o.req] = porReq[o.req] || []).push(o));
   return `<h1>Hola, Ana</h1><p class="mute">Tus documentos son tuyos: los cargas una vez y sirven en cada local donde trabajas.</p>
   <div class="grid g2">${vs.map(v => { const e = E(v.est); return `<div class="card"><div class="row"><span class="sem ${e.semaforo}" style="width:34px;height:34px;border-radius:10px">${e.semaforo === "verde" ? "✓" : "!"}</span><div><div class="b">${esc(e.nombre)}</div><div class="small mute">${esc(v.cargo)} · ${esc({ manana: "Mañana", tarde: "Tarde", completa: "Jornada completa" }[v.jornada] || v.jornada)} ${esc(v.horario)}</div></div></div></div>`; }).join("")}</div>
+  ${iaCard(["¿Qué me falta?", "¿Cuántas horas de curso necesito al año?"])}
   <h2 style="margin-top:1.25rem">Mis obligaciones</h2><div class="card"><table class="t cards"><thead><tr><th>Requisito</th><th>Dónde aplica</th><th>Estado</th><th>Vence</th><th></th></tr></thead><tbody>${Object.entries(porReq).map(([req, lst]) => { const o = lst[0], w = lst.reduce((m, x) => GRAV[x.estado] > GRAV[m.estado] ? x : m, o);
     return `<tr><td data-l="Requisito"><div class="b">${esc(REQ[req].nombre)}</div><div class="why">${esc(REQ[req].norma)}</div></td><td data-l="Dónde aplica">${lst.map(x => esc(E(x.est).nombre)).join("<br>")}</td><td data-l="Estado">${pill(w.estado)}<div class="why">${esc(w.detalle)}</div></td><td data-l="Vence">${fd(w.vence)}</td><td data-l="">${accionOb(w)}</td></tr>`; }).join("")}</tbody></table></div>
   <h2 style="margin-top:1.25rem">Mis documentos</h2><div class="card">${tablaDocs(S.docs.filter(d => d.titular === "persona:" + pid))}</div>`;
@@ -574,6 +579,7 @@ function vInicioEntidad() {
   const prog = S.visitas.filter(v => v.entidad === ent && v.estado === "programada");
   return `<h1>${esc(ENT[ent].nombre)}</h1><p class="mute">Jurisdicción: Chía · Competencia: ${new Set(os.map(o => o.req)).size} requisitos. Solo ve lo que le corresponde vigilar.</p>
   <div class="grid g4"><div class="card kpi"><div class="n">${estsConObs.length}</div><div class="l">Establecimientos vigilados</div></div><div class="card kpi"><div class="n" style="color:var(--red)">${mal.length}</div><div class="l">Con incumplimientos</div></div><div class="card kpi"><div class="n">${pct}%</div><div class="l">Obligaciones al día</div></div><div class="card kpi"><div class="n">${porValidar(ent).length}</div><div class="l">Documentos por validar</div></div></div>
+  ${iaCard(ent === "salud" ? ["Restaurantes con certificados médicos vencidos", "Qué locales tienen el concepto sanitario por vencer"] : ["Locales con matrícula mercantil vencida", "Bares que no han declarado el horario"])}
   <div class="grid g2" style="margin-top:1rem"><div class="card map"><div class="row"><h3 class="sp">Mapa de cumplimiento</h3><span class="tiny mute">Esquemático</span></div>${mapa(estsConObs, ent)}</div>
   <div class="card"><h3>Próximas visitas</h3>${prog.length ? prog.map(v => `<div class="row" style="padding:.4rem 0;border-bottom:1px solid var(--line)"><div class="sp"><div class="b">${esc(E(v.est).nombre)}</div><div class="small mute">${fd(v.fecha)} · ${esc(v.motivo)}</div></div><button class="btn sm pri" data-act="hacer-visita" data-v="${v.id}">Realizar</button></div>`).join("") : `<p class="mute small">Sin visitas programadas.</p>`}
   <h3 style="margin-top:1rem">Quejas abiertas</h3>${S.quejas.filter(q => q.entidad === ent && q.estado !== "cerrada").map(q => `<div class="small" style="padding:.3rem 0">• <b>${esc(E(q.est).nombre)}</b>: ${esc(q.tema)}</div>`).join("") || `<p class="mute small">Sin quejas abiertas.</p>`}</div></div>`;
@@ -670,10 +676,60 @@ function iaEntidad(q, orig) {
 function vAsistente() {
   const ent = entActual(), hist = S.consultas.filter(c => c.rol === S.rol).slice(-6);
   const sug = ent === "salud" ? ["Restaurantes con certificados médicos vencidos", "Qué locales tienen el concepto sanitario por vencer", "Peluquerías con documentos por validar", "Locales sin concepto de Bomberos"] : ent === "gobierno" ? ["Locales con matrícula mercantil vencida", "Bares que no han declarado el horario", "Certificados médicos vencidos"] : S.rol === "persona" ? ["¿Qué me falta?", "¿Cada cuánto debo renovar el certificado médico?", "¿Cuántas horas de curso necesito al año?"] : ["¿Qué necesito para abrir una panadería en Chía?", "¿Cuándo vence el concepto de Bomberos?", "Quiero poner música en mi cafetería, ¿qué debo hacer?", "¿Qué me falta?"];
-  return `<h1>Asistente IA</h1><p class="mute">${ent ? "Pregunte en lenguaje natural. Las consultas son de solo lectura y se limitan a su jurisdicción y competencia." : "Responde con base en el catálogo normativo y cita la norma de cada afirmación. Si no encuentra sustento, lo dice."}</p>
-  <div class="card"><div class="chat">${hist.length ? hist.map(c => `<div class="q">${esc(c.q)}</div><div class="a">${c.html}${c.fuentes.length ? `<div class="small" style="margin-top:.6rem;border-top:1px solid var(--line);padding-top:.5rem"><b>Fuentes</b><ol class="small mute" style="margin:.2rem 0">${c.fuentes.map(f => `<li>${esc(f)}</li>`).join("")}</ol></div>` : ""}<div class="tiny mute" style="margin-top:.4rem">Respuesta informativa generada a partir del catálogo; no reemplaza la asesoría jurídica ni el concepto de la entidad. Registrada en consulta_ia.</div></div>`).join("") : `<p class="mute">Prueba con una de estas preguntas:</p>`}</div>
+  return `<p class="mute">${ent ? "Pregunte en lenguaje natural. Las consultas son de solo lectura y se limitan a su jurisdicción y competencia." : "Responde con base en el catálogo normativo y cita la norma de cada afirmación. Si no encuentra sustento, lo dice."}</p>
+  <div class="card"><div class="chat">${hist.length ? hist.map(c => `<div class="q">${esc(c.q)}</div><div class="a">${c.html}${c.fuentes.length ? `<div class="small" style="margin-top:.6rem;border-top:1px solid var(--line);padding-top:.5rem"><b>Fuentes</b><ol class="small mute" style="margin:.2rem 0">${c.fuentes.map(f => `<li>${esc(f)}</li>`).join("")}</ol></div>` : ""}<div class="tiny mute" style="margin-top:.4rem">Respuesta informativa generada a partir del catálogo; no reemplaza la asesoría jurídica ni el concepto de la entidad. Registrada en consulta_ia.</div>${califBtns(c)}</div>`).join("") : `<p class="mute">Prueba con una de estas preguntas:</p>`}</div>
   <div class="sug" style="margin:.8rem 0">${sug.map(s => `<button data-act="preguntar" data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div>
   <form class="row" data-form="ia"><input name="q" placeholder="Escribe tu pregunta…" style="flex:1" autocomplete="off"><button class="btn pri">Preguntar</button></form></div>`;
+}
+
+/* ---------- módulo de inteligencia artificial ---------- */
+const MODELO_IA = "Heurística de demostración sobre el catálogo (en producción: modelo de lenguaje con búsqueda en los fragmentos normativos)";
+const califBtns = c => c.id ? `<div class="row tiny" style="margin-top:.4rem"><span class="mute">¿Te sirvió?</span><button class="btn sm ${c.calif === 1 ? "pri" : "ghost"}" data-act="calif" data-id="${c.id}" data-v="1">Sí</button><button class="btn sm ${c.calif === -1 ? "dark" : "ghost"}" data-act="calif" data-id="${c.id}" data-v="-1">No</button></div>` : "";
+const LECT = () => [
+  { n: "certificado_medico_ana_2026.jpg", t: "Foto de un certificado médico", req: "ALI-CERT-MEDICO", pid: "p_ana", campos: [["Tipo de documento", "Certificado médico de aptitud para manipular alimentos", .96], ["Titular", "Ana Martínez · CC 1.072.334.908", .94], ["Emisor", "IPS Salud Sabana", .97], ["Fecha de expedición", fd(addDays(S.hoy, -1)), .95], ["Vigencia que indica", "12 meses", .88]] },
+  { n: "certificado_curso_marta.pdf", t: "PDF de un curso de manipulación", req: "ALI-CURSO-HORAS", pid: "p_marta", campos: [["Tipo de documento", "Certificado de capacitación en manipulación de alimentos", .95], ["Titular", "Marta Gómez · CC 52.778.410", .93], ["Emisor", "Instituto Técnico Sabana", .92], ["Fecha", fd(addDays(S.hoy, -3)), .9], ["Intensidad horaria", "6 horas", .97]] },
+  { n: "concepto_bomberos_cafe.pdf", t: "Concepto técnico de Bomberos", req: "BOMBEROS", est: "e1", campos: [["Tipo de documento", "Concepto técnico de seguridad humana", .97], ["Establecimiento", "Café La Sabana · Calle 12 # 10-25", .96], ["Emisor", "Cuerpo de Bomberos de Chía", .98], ["Fecha de la visita", fd(addDays(S.hoy, -2)), .94], ["Resultado", "Favorable", .93]] },
+  { n: "foto_certificado_borrosa.jpg", t: "Foto borrosa, tomada con poca luz", req: "ALI-CERT-MEDICO", campos: [["Tipo de documento", "Certificado médico (probable)", .58], ["Titular", "No legible", .21], ["Emisor", "IPS Sab…", .41], ["Fecha de expedición", "¿? 2025", .33]] },
+];
+function iaLeer(k) {
+  S.lectura = { k, cargando: true }; render();
+  setTimeout(() => { const L = LECT()[k]; S.lectura = { k, cargando: false }; S.consultas.push({ id: uid("c"), rol: S.rol, q: L.n, html: "", fuentes: [], tipo: "lectura_documento", fecha: S.hoy, modelo: MODELO_IA }); log(ROLES[S.rol].nombre, "Lectura IA", L.n); save(); render(); }, 1100);
+}
+function vLectura() {
+  const ls = LECT(), st = S.lectura;
+  let res = "";
+  if (st && st.cargando) res = `<div class="card row"><span class="spin"></span><span>La IA está leyendo ${esc(ls[st.k].n)}…</span></div>`;
+  else if (st) {
+    const L = ls[st.k], r = REQ[L.req], bajo = L.campos.some(c => c[2] < .7);
+    const donde = L.pid ? S.vinc.filter(v => v.persona === L.pid && !v.hasta).map(v => E(v.est).nombre) : L.est ? [E(L.est).nombre] : [];
+    res = `<div class="card"><div class="row"><h3 class="sp">${esc(L.n)}</h3>${bajo ? pill("por_vencer", "Confianza baja: va a revisión humana") : pill("al_dia", "Confianza alta")}</div>
+    <table class="t cards"><thead><tr><th>Dato</th><th>Lo que leyó</th><th>Confianza</th></tr></thead><tbody>${L.campos.map(([c, v, p]) => `<tr><td data-l="Dato">${esc(c)}</td><td data-l="Leído"><b>${esc(v)}</b></td><td data-l="Confianza"><div class="row" style="flex-wrap:nowrap"><div class="bar" style="width:90px"><i style="width:${p * 100}%;background:${p < .7 ? "var(--red)" : "var(--green)"}"></i></div><span class="conf ${p < .7 ? "lo" : "hi"}">${Math.round(p * 100)}%</span></div></td></tr>`).join("")}</tbody></table>
+    <h4 style="margin-top:.8rem">Lo que hace el sistema con esto</h4><ul class="small">${bajo ? `<li>No lo da por válido: pide al usuario una foto mejor y lo deja marcado para revisión.</li><li>Ningún dato con menos de 70% de confianza se guarda sin que una persona lo confirme.</li>` : `<li>Identifica el requisito: <b>${esc(r.nombre)}</b> (${esc(r.norma)}).</li>${donde.length ? `<li>Al guardarlo, cumpliría en: <b>${donde.map(esc).join(" y ")}</b>.</li>` : ""}<li>Revisa que la fecha no sea futura y que el titular coincida con la persona registrada.</li><li>El usuario confirma o corrige cada dato antes de guardar.${r.valida ? " Después lo valida la entidad." : ""}</li>`}</ul></div>`;
+  }
+  return `<p class="mute">Al cargar una foto o un PDF, la IA extrae el tipo de documento, el titular, el emisor, las fechas y las horas, con un nivel de confianza por dato. Elija un documento de ejemplo:</p>
+  <div class="grid g4">${ls.map((L, i) => `<div class="card file" style="flex-direction:column;align-items:flex-start;margin:0" data-act="ia-leer" data-k="${i}">${ic("file")}<div class="b small">${esc(L.t)}</div><div class="tiny mute">${esc(L.n)}</div></div>`).join("")}</div><div style="margin-top:1rem">${res}</div>
+  <p class="small mute">Para guardar un documento real, cárguelo desde la obligación que cumple: allí se usa esta misma lectura.</p>`;
+}
+function vRegistro() {
+  const todas = S.rol === "admin" ? S.consultas : S.consultas.filter(c => c.rol === S.rol);
+  const T = { normativa: "Pregunta sobre normativa", consulta_entidad: "Consulta de la entidad", lectura_documento: "Lectura de documento", fuera_de_competencia: "Fuera de competencia", sin_sustento: "Sin sustento", pendientes: "Mis pendientes" };
+  const ctl = [["Cita la fuente", "Cada afirmación lleva la norma del catálogo. Si no hay sustento, lo dice y no responde."], ["Solo lectura", "Las consultas de la entidad nunca modifican datos y solo usan vistas autorizadas."], ["Jurisdicción y competencia", "Un funcionario solo consulta su municipio y los requisitos que vigila."], ["Aprobación humana", "Ninguna propuesta normativa cambia el catálogo sin que una persona la apruebe."], ["Confianza por dato", "Lo que la IA lee con baja confianza va a revisión de una persona."], ["Trazabilidad", "Pregunta, respuesta, fuentes, modelo y calificación quedan en la tabla consulta_ia."]];
+  return `<div class="grid g3">${ctl.map(([a, b]) => `<div class="card"><div class="b">${a}</div><div class="small mute">${b}</div></div>`).join("")}</div>
+  <div class="card" style="margin-top:1rem"><div class="row"><h3 class="sp">Registro de uso (consulta_ia)</h3><span class="small mute">${todas.length} registros${S.rol === "admin" ? " de todos los usuarios" : " suyos"}</span></div>
+  ${todas.length ? `<table class="t cards"><thead><tr><th>Fecha</th><th>Usuario</th><th>Tipo</th><th>Pregunta o archivo</th><th>Fuentes</th><th>Calificación</th></tr></thead><tbody>${[...todas].reverse().slice(0, 30).map(c => `<tr><td data-l="Fecha">${fd(c.fecha)}</td><td data-l="Usuario">${esc(c.usuario || (ROLES[c.rol] || {}).nombre || "")}</td><td data-l="Tipo">${esc(T[c.tipo] || c.tipo)}</td><td data-l="Pregunta">${esc(c.q)}</td><td data-l="Fuentes">${(c.fuentes || []).length}</td><td data-l="Calificación">${c.calif === 1 ? pill("al_dia", "Útil") : c.calif === -1 ? pill("vencido", "No útil") : "—"}</td></tr>`).join("")}</tbody></table>` : `<p class="mute small">Aún no hay consultas.</p>`}
+  <p class="tiny mute">Modelo: ${esc(MODELO_IA)}.</p></div>`;
+}
+function vIA() {
+  const tab = route[1] || "asistente", ent = entActual();
+  const F = [["asistente", "Preguntas sobre normativa", "Responde con el catálogo y cita la norma de cada afirmación.", !ent || S.rol === "admin"], ["lectura", "Lectura de documentos", "Extrae tipo, titular, fechas y horas de fotos y PDF, con confianza por dato.", true], ["asistente", "Consultas de la entidad", "Pregunta en lenguaje natural y obtiene una consulta de solo lectura limitada a su competencia.", !!ent], ["vigilancia", "Vigilancia normativa", "Detecta normas nuevas y propone cambios al catálogo. Una persona los aprueba.", true]];
+  const tabs = [["asistente", ent ? "Consultas en lenguaje natural" : "Preguntas sobre normativa"], ["lectura", "Lectura de documentos"], ["vigilancia", "Vigilancia normativa"], ["registro", "Registro y controles"]];
+  const body = tab === "lectura" ? vLectura() : tab === "vigilancia" ? vVigilancia() : tab === "registro" ? vRegistro() : vAsistente();
+  return `<h1>Inteligencia artificial</h1><p class="mute">Cuatro funciones sobre el mismo catálogo normativo. Todas citan su fuente, dejan registro y dejan las decisiones a una persona.</p>
+  <div class="grid g4">${F.map(([k, t, d, ok], i) => `<div class="card rolecard" data-go="#/ia/${k}" style="${ok ? "" : "opacity:.55"}"><div class="row"><span class="pill ${ok ? "s-al_dia" : "s-neutral"}">${i + 1}</span><span class="b">${t}</span></div><div class="small mute">${d}</div>${ok ? "" : `<div class="tiny mute">Para ${i === 2 ? "entidades de control" : "comerciantes y personas"}</div>`}</div>`).join("")}</div>
+  <div class="tabs">${tabs.map(([k, t]) => `<a href="#/ia/${k}" class="${tab === k ? "on" : ""}">${t}</a>`).join("")}</div>${body}`;
+}
+function iaCard(sug) {
+  return `<div class="card" style="margin-top:1rem;border-color:var(--green)"><div class="row"><span class="pill s-al_dia">${ic("spark")} IA</span><h3 class="sp" style="margin:0">Pregúntale a la IA</h3><a class="btn sm" href="#/ia">Ver el módulo</a></div><div class="sug" style="margin-top:.6rem">${sug.map(s => `<button data-act="preguntar" data-ir="1" data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>`;
 }
 
 /* ---------- avisos ---------- */
@@ -704,9 +760,10 @@ function vCatalogo() {
 }
 function vVigilancia() {
   const ps = S.propuestas;
-  return `<div class="row"><h1 class="sp">Vigilancia normativa</h1><button class="btn pri" data-act="revisar-fuentes">Revisar fuentes ahora</button></div><p class="mute">La IA revisa fuentes oficiales, detecta normas nuevas o modificadas y propone cambios. Nada cambia en el catálogo sin aprobación humana.</p>
+  const adm = S.rol === "admin";
+  return `<div class="row"><h3 class="sp">Fuentes oficiales y propuestas</h3>${adm ? `<button class="btn pri" data-act="revisar-fuentes">Revisar fuentes ahora</button>` : `<span class="small mute">Solo el equipo administrador revisa y aprueba</span>`}</div><p class="mute">La IA revisa fuentes oficiales, detecta normas nuevas o modificadas y propone cambios. Nada cambia en el catálogo sin aprobación humana.</p>
   <div class="grid g2"><div class="card"><h3>Fuentes configuradas</h3><table class="t cards">${S.fuentes.map(f => `<tr><td data-l="Fuente"><div class="b">${esc(f.nombre)}</div><div class="tiny mute">${esc(f.url)}</div></td><td data-l="Última revisión">${fd(f.ult)}</td></tr>`).join("")}</table></div>
-  <div class="card"><h3>Propuestas</h3>${ps.length ? ps.map(p => `<div style="border:1px solid var(--line);border-radius:12px;padding:.75rem;margin:.5rem 0"><div class="row"><div class="b sp">${esc(p.titulo)}</div>${pill(p.estado === "pendiente" ? "en_revision" : p.estado === "aprobada" ? "al_dia" : "cerrada", { pendiente: "Pendiente", aprobada: "Aprobada", rechazada: "Rechazada" }[p.estado])}</div><div class="small">${esc(p.resumen)}</div><div class="small mute" style="margin:.3rem 0">Cambio propuesto: ${esc(p.cambio)}</div><div class="tiny mute">Fuente: ${esc(p.fuente)} · confianza ${Math.round(p.conf * 100)}% · ejemplo de demostración</div>${p.estado === "pendiente" ? `<div class="row" style="margin-top:.5rem"><button class="btn sm pri" data-act="aprobar-prop" data-p="${p.id}">Aprobar y aplicar</button><button class="btn sm danger" data-act="rechazar-prop" data-p="${p.id}">Rechazar</button></div>` : ""}</div>`).join("") : `<p class="small mute">Sin propuestas. Pulse «Revisar fuentes ahora».</p>`}</div></div>`;
+  <div class="card"><h3>Propuestas</h3>${ps.length ? ps.map(p => `<div style="border:1px solid var(--line);border-radius:12px;padding:.75rem;margin:.5rem 0"><div class="row"><div class="b sp">${esc(p.titulo)}</div>${pill(p.estado === "pendiente" ? "en_revision" : p.estado === "aprobada" ? "al_dia" : "cerrada", { pendiente: "Pendiente", aprobada: "Aprobada", rechazada: "Rechazada" }[p.estado])}</div><div class="small">${esc(p.resumen)}</div><div class="small mute" style="margin:.3rem 0">Cambio propuesto: ${esc(p.cambio)}</div><div class="tiny mute">Fuente: ${esc(p.fuente)} · confianza ${Math.round(p.conf * 100)}% · ejemplo de demostración</div>${p.estado === "pendiente" && adm ? `<div class="row" style="margin-top:.5rem"><button class="btn sm pri" data-act="aprobar-prop" data-p="${p.id}">Aprobar y aplicar</button><button class="btn sm danger" data-act="rechazar-prop" data-p="${p.id}">Rechazar</button></div>` : ""}</div>`).join("") : `<p class="small mute">Sin propuestas. Pulse «Revisar fuentes ahora».</p>`}</div></div>`;
 }
 function vMotor() {
   return `<div class="row"><h1 class="sp">Motor de reglas</h1><button class="btn pri" data-act="motor-todo">Ejecutar sobre todos los locales</button></div><p class="mute">Cada ejecución queda registrada con su disparador. Repetirla sin cambios no altera nada.</p>
@@ -736,7 +793,7 @@ function vQR() {
 const VIEWS = {
   inicio: () => S.rol === "comerciante" ? vInicioComerciante() : S.rol === "persona" ? vInicioPersona() : S.rol === "admin" ? vInicioAdmin() : vInicioEntidad(),
   negocio: vNegocio, midocs: vInicioPersona, incumplimientos: vIncumplimientos, validar: vValidar, visitas: vVisitas, quejas: vQuejas,
-  asistente: vAsistente, avisos: vAvisos, catalogo: vCatalogo, vigilancia: vVigilancia, motor: vMotor, bitacora: vBitacora, qr: vQR,
+  ia: vIA, avisos: vAvisos, catalogo: vCatalogo, motor: vMotor, bitacora: vBitacora, qr: vQR,
 };
 
 /* ---------- modales y avisos en pantalla ---------- */
@@ -786,7 +843,7 @@ function guardarDoc(i) {
   const d = { id: uid("d"), titular: tit, req: o.req, exp: f.get("exp"), vence: f.get("vence") || null, horas: f.get("horas") ? +f.get("horas") : null, anio: f.get("anio") ? +f.get("anio") : null, estado: r.valida ? "pendiente" : "aprobado", motivo: "", emisor: f.get("emisor"), archivo: { nombre: m.archivo, sha: m.sha || sha256(m.archivo + S.hoy + Math.random()) }, origen: "carga con lectura IA", creado: S.hoy };
   S.docs.push(d); const quien = ROLES[S.rol].nombre;
   log(quien, "Carga de documento", `${r.nombre} · ${tit.startsWith("persona:") ? P(tit.slice(8)).nombre : E(o.est).nombre} · sha ${d.archivo.sha.slice(0, 12)}`);
-  S.consultas.push({ rol: "_lectura", q: m.archivo, html: "", fuentes: [], tipo: "lectura_documento" });
+  S.consultas.push({ id: uid("c"), rol: S.rol, q: m.archivo, html: "", fuentes: [], tipo: "lectura_documento", fecha: S.hoy, modelo: MODELO_IA });
   if (r.valida) notif("ent:" + entDe(o.req), `📄 Nuevo documento por validar: ${r.nombre} de ${tit.startsWith("persona:") ? P(tit.slice(8)).nombre : E(o.est).nombre}.`, "Portal");
   cerrarModal(); recalcular();
   const locales = [...new Set(S.ob.filter(x => antes.includes(x.id)).map(x => E(x.est).nombre))];
@@ -862,9 +919,11 @@ const PASOS = [
   { t: "La Secretaría de Salud ve quién no cumple", d: "Paula solo ve Chía y solo los requisitos sanitarios. El mapa y la lista muestran dónde ir primero.", rol: "salud", h: "#/inicio" },
   { t: "Valida el diploma de Pedro", d: "En «Por validar», apruebe el diploma que cargó Pedro en la barbería. El estado cambia de «en revisión» a «al día».", rol: "salud", h: "#/validar", hacer: () => { const d = S.docs.find(x => x.titular === "persona:p_pedro" && x.req === "BEL-DIPLOMA" && x.estado === "pendiente"); if (d) { d.estado = "aprobado"; recalcular(); } }, hecho: () => !S.docs.some(x => x.titular === "persona:p_pedro" && x.req === "BEL-DIPLOMA" && x.estado === "pendiente") },
   { t: "Visita de seguimiento al Café", d: "Programe y realice la visita a Café La Sabana: marque hallazgos, deje un requerimiento con plazo y emita el concepto. Luis recibe el aviso.", rol: "salud", h: "#/ent-est/e1", hacer: () => { if (!S.demo.hechos.visita) { const v = { id: uid("vi"), est: "e1", entidad: "salud", fecha: S.hoy, estado: "realizada", concepto: "con_requerimientos", puntaje: 86, funcionario: "Paula Rincón", hallazgos: [], motivo: "Seguimiento a requerimientos" }; S.visitas.push(v); S.reqs.filter(q => q.est === "e1" && q.estado === "abierto").forEach(q => q.estado = "reemplazado"); S.reqs.push({ id: uid("rq"), visita: v.id, est: "e1", desc: "Mantener la vitrina refrigerada entre 0 y 4 °C y llevar registro diario de temperatura", plazo: addDays(S.hoy, 15), estado: "abierto" }); notif("p_luis", `🧾 Secretaría de Salud visitó Café La Sabana: concepto con requerimientos (86 puntos). Plazo: ${fd(addDays(S.hoy, 15))}.`); S.demo.hechos.visita = true; recalcular(); } }, hecho: () => S.demo.hechos.visita },
-  { t: "Consulta en lenguaje natural", d: "En el Asistente IA, pregunte «Restaurantes con certificados médicos vencidos». La IA muestra la consulta que generó, limitada a su competencia.", rol: "salud", h: "#/asistente" },
-  { t: "El comerciante pregunta a la IA", d: "Luis pregunta «¿Qué necesito para abrir una panadería en Chía?». La respuesta sale del catálogo y cita cada norma.", rol: "comerciante", h: "#/asistente" },
-  { t: "Vigilancia normativa con aprobación humana", d: "Revise las fuentes y apruebe la propuesta de horario. Se crea una nueva versión y el motor recalcula todo.", rol: "admin", h: "#/vigilancia", hacer: () => { if (!S.propuestas.length) { S.propuestas.push({ id: uid("pr"), titulo: "Nueva versión: horario de funcionamiento en Chía", resumen: "La gaceta municipal publicó un decreto de horarios.", cambio: "Crear versión de HORARIO.", req: "HORARIO", fuente: "Gaceta municipal de Chía", conf: .86, estado: "pendiente", norma: "Ley 1801/2016 art. 87; decreto municipal de horario de Chía 2026 (ejemplo)" }); } }, hecho: () => S.propuestas.length > 0 },
+  { t: "Consulta en lenguaje natural", d: "En Inteligencia artificial, pregunte «Restaurantes con certificados médicos vencidos». La IA muestra la consulta que generó, limitada a su competencia.", rol: "salud", h: "#/ia/asistente" },
+  { t: "El comerciante pregunta a la IA", d: "Luis pregunta «¿Qué necesito para abrir una panadería en Chía?». La respuesta sale del catálogo y cita cada norma.", rol: "comerciante", h: "#/ia/asistente" },
+  { t: "La IA lee documentos", d: "En Lectura de documentos abra la foto del certificado y luego la foto borrosa: la IA extrae cada dato con su nivel de confianza y manda a revisión humana lo dudoso.", rol: "comerciante", h: "#/ia/lectura" },
+  { t: "Vigilancia normativa con aprobación humana", d: "Revise las fuentes y apruebe la propuesta de horario. Se crea una nueva versión y el motor recalcula todo.", rol: "admin", h: "#/ia/vigilancia", hacer: () => { if (!S.propuestas.length) { S.propuestas.push({ id: uid("pr"), titulo: "Nueva versión: horario de funcionamiento en Chía", resumen: "La gaceta municipal publicó un decreto de horarios.", cambio: "Crear versión de HORARIO.", req: "HORARIO", fuente: "Gaceta municipal de Chía", conf: .86, estado: "pendiente", norma: "Ley 1801/2016 art. 87; decreto municipal de horario de Chía 2026 (ejemplo)" }); } }, hecho: () => S.propuestas.length > 0 },
+  { t: "Registro y controles de la IA", d: "Cada consulta y cada lectura quedan registradas con su tipo, sus fuentes, el modelo usado y la calificación del usuario.", rol: "admin", h: "#/ia/registro" },
   { t: "Pasan 30 días", d: "Pulse «+30» en la barra superior. El proceso nocturno recalcula vencimientos y manda alertas a 30, 15 y 5 días. Revise los Avisos de Luis.", rol: "comerciante", h: "#/avisos" },
   { t: "El ciudadano escanea el QR", d: "Desde el QR del Café, cualquiera ve si el local está al día (sin ver documentos) y puede poner una queja.", rol: "ciudadano", h: "#/qr/e1" },
   { t: "Bitácora a prueba de cambios", d: "Verifique la integridad y luego simule una alteración: la cadena SHA-256 detecta en qué registro se rompió.", rol: "admin", h: "#/bitacora" },
@@ -925,7 +984,9 @@ document.addEventListener("click", ev => {
       case "queja-cerrar": { S.quejas.find(x => x.id === ds.q).estado = "cerrada"; cambio(); return; }
       case "queja": modal(`<h2>Reportar una queja</h2><p class="small mute">${esc(E(ds.est).nombre)}. La recibe la entidad encargada.</p><form id="fq"><label>Tema</label><select name="tema"><option value="salud">Higiene o alimentos</option><option value="gobierno">Ruido u horario</option><option value="gobierno">Otro</option></select><label>Qué pasó</label><textarea name="t" required>Las canecas de basura estaban sin tapa junto a la cocina.</textarea><div class="row" style="margin-top:1rem"><span class="sp"></span><button type="button" class="btn" data-act="cerrar">Cancelar</button><button class="btn pri" data-act="queja-ok" data-est="${ds.est}">Enviar</button></div></form>`); return;
       case "queja-ok": { const f = new FormData($("#fq")), sel = $("#fq select"); S.quejas.push({ id: uid("q"), est: ds.est, entidad: f.get("tema"), tema: sel.options[sel.selectedIndex].text, texto: f.get("t"), fecha: S.hoy, estado: "recibida", canal: "QR del local" }); notif("ent:" + f.get("tema"), `📣 Nueva queja ciudadana sobre ${E(ds.est).nombre}.`, "Portal"); log("Ciudadano", "Queja", `${E(ds.est).nombre}: ${f.get("t").slice(0, 60)}`); cerrarModal(); toast("Queja enviada. La entidad la verá en su bandeja."); save(); render(); return; }
-      case "preguntar": preguntar(ds.q); return;
+      case "preguntar": preguntar(ds.q); if (ds.ir) go("#/ia/asistente"); return;
+      case "calif": { const c = S.consultas.find(x => x.id === ds.id); if (c) { c.calif = +ds.v; save(); render(); } return; }
+      case "ia-leer": iaLeer(+ds.k); return;
       case "ver-req": { const r = REQ[ds.r]; modal(`<h2>${esc(r.nombre)}</h2><p><span class="chip">${r.codigo}</span> ${r.ambito === "persona" ? "Por persona" : "Por local"} · ${TV[r.tv]} · ${esc(ENT[entDe(r.codigo)].nombre)}</p><h3>Versiones</h3><table class="t cards">${r.versiones.map(v => `<tr><td data-l="Desde">${fd(v.desde)}</td><td data-l="Norma">${esc(v.norma)}</td><td data-l="Parámetros" class="mono">${esc(JSON.stringify(Object.fromEntries(Object.entries(v).filter(([k]) => !["desde", "norma", "req"].includes(k)))))}</td></tr>`).join("")}</table><h3>Reglas</h3><table class="t cards"><thead><tr><th>Aplica cuando</th><th>Especificidad</th><th>Efecto</th></tr></thead>${r.reglas.map(g => `<tr><td data-l="Cuando"><div class="small">${esc(reglaTxt(g))}</div><div class="why">${esc(g.desc)}</div></td><td data-l="Especificidad">${espec(g)}</td><td data-l="Efecto">${g.efecto}</td></tr>`).join("")}</table><p class="small mute">Si varias reglas coinciden gana la más específica; a igual especificidad, la de mayor prioridad.</p><div class="row"><span class="sp"></span><button class="btn" data-act="cerrar">Cerrar</button></div>`, true); return; }
       case "revisar-fuentes": revisarFuentes(); return;
       case "aprobar-prop": aprobarProp(ds.p); return;
@@ -952,7 +1013,7 @@ document.addEventListener("input", ev => {
 });
 document.addEventListener("submit", ev => { const f = ev.target; if (f.dataset.form === "ia") { ev.preventDefault(); const q = new FormData(f).get("q").trim(); if (q) preguntar(q); } else ev.preventDefault(); });
 function preguntar(q) {
-  const r = iaResponder(q); S.consultas.push({ rol: S.rol, q, ...r, fecha: S.hoy });
+  const r = iaResponder(q); S.consultas.push({ id: uid("c"), rol: S.rol, q, ...r, fecha: S.hoy, modelo: MODELO_IA });
   log(ROLES[S.rol].nombre, "Consulta IA", `${r.tipo}: ${q.slice(0, 70)}`); save(); render();
 }
 window.addEventListener("hashchange", () => { if (location.hash.startsWith("#/")) go(location.hash); });

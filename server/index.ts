@@ -1183,7 +1183,7 @@ async function cascadaDemo(): Promise<string | null> {
 }
 
 /* Prototipo de DVQ-Cumple: se sirve desde el repositorio (jsDelivr, fijado a commit) con una franja de regreso. */
-const DVQ_CDN = "https://cdn.jsdelivr.net/gh/OsvaldoAguilar2024/oatech-web@fb3c145e05b6a652c5768583eda87e1a847b2826";
+const DVQ_CDN = "https://cdn.jsdelivr.net/gh/OsvaldoAguilar2024/oatech-web@4276b11aa5b063aec23045166dbdedbec031361c";
 let dvqCache: string | null = null;
 async function dvqDemo(): Promise<string | null> {
   if (dvqCache) return dvqCache;
